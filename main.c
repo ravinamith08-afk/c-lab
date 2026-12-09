@@ -1,46 +1,44 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int inputcurrencies(float *a,float *b);
-void simulateswap(float a,float b);
-void realswap(float *a,float *b);
-void displaybalances(const char *label, float a,float b);
-
-int inputcurrencies(float *a,float *b){
- if (a == NULL||b == NULL) return 0;
- printf(" Enter currency A value:");
- if(scanf("%f",a)!=1||*a<0.0f)return 0;
- printf("Enter currency B value:");
- if(scanf("%f",b)!=1||*b<0.0f) return 0;
- return 1;
+struct book{
+   char title[100];
+   char author[60];
+   int year;
+   };
+   void inputbooks(struct book library[],int n){
+    for (int i=0;i<n;i++){
+            printf("\n---enter the details of the book %d---\n",i+1);
+            printf("Title               :");
+            scanf(" %99[^\n]",library[i].title);
+            printf("Author              :");
+            scanf(" %59[^\n]",library[i].author);
+            printf("year of publication:");
+            scanf("%d",&library[i].year);
+    }
 }
-void simulateswap(float a, float b){
- float temp=a;
- a=b;
- b=temp;
- printf("\n---simulation Preview (Call by Value)---\n");
- printf("Preview Inside function; Currency A=%.2f, Currecy B=%.2f\n",a ,b);
-}
-void realswap(float *a,float *b){
-  if(a==NULL||b==NULL) return;
-  float temp=*a;
-  *a=*b;
-  *b=temp;
-}
-void displaybalances(const char *label, float a, float b){
- printf("\n%s:\n", label);
- printf("currency A =%.2f,currecy b=%.2f\n",a,b);
+void displaybooks(const struct book library[],int n){
+   printf("\n=================================================\n");
+   printf("No.\t title\t\t\t\t author\t\t\t year\n");
+   printf("===================================================\n");
+   for (int i=0;i<n;i++){
+    printf("%d\t%-30s\t%-22s\t%\n",
+           i+1,
+           library[1].title,
+           library[1].author,
+           library[1].year);
+    }
+    printf("===================================================\n");
 }
 int main(void){
- float currencyA, currencyB;
- if(!inputcurrencies(&currencyA,&currencyB)){
-  printf("Invalid input.please enter non negative numbers.\n");
-  return 1;
- }
-displaybalances("Original values", currencyA, currencyB);
-simulateswap(currencyA,currencyB);
-displaybalances("After simulation (Orginals unchanged)",currencyA,currencyB);
-realswap(&currencyA, &currencyB);
-displaybalances("After actual swap (Call by reference)",currencyA,currencyB);
-return 0;
-}
+  int n;
+  printf("Enter the number of books to store:");
+  if (scanf("%d",&n)!=1||n<=0){
+    printf("Invalid number of books.\n");
+    return 1;
+  }
+        struct book library[n];
+        inputbooks(library,n);
+        displaybooks(library,n);
+        return 0;
+    }
