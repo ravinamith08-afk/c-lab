@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1796808371 source:/home/bmscecse/namith_labworks/librarybookdetails/main.c
+	<stdio.h>
+	<stdlib.h>
+
